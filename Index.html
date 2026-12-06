@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Smart Study AI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b1020;color:white;font-family:Arial}
+header{padding:22px;background:linear-gradient(120deg,#6035e8,#087eea);border-radius:0 0 25px 25px}
+header h1{margin:0}
+.container{padding:16px;padding-bottom:85px}
+.page{display:none}
+.page.active{display:block}
+.card{background:#1b2440;padding:17px;border-radius:17px;margin:14px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.item{background:#253252;padding:20px;text-align:center;border-radius:15px;cursor:pointer}
+.item span{font-size:30px}
+button{background:#7055f5;color:white;border:0;padding:13px;border-radius:10px;cursor:pointer}
+.full{width:100%}
+input,textarea{width:100%;padding:13px;margin:8px 0;border-radius:10px;border:0;background:#101a30;color:white}
+textarea{min-height:90px}
+.result{background:#101a30;padding:13px;border-radius:10px;margin-top:12px;white-space:pre-wrap}
+nav{position:fixed;bottom:0;width:100%;display:flex;justify-content:space-around;background:#19213a;padding:12px 0}
+nav button{background:none;font-size:12px}
+.small{font-size:12px;color:#aab5d1}
+</style>
+</head>
+<body>
+
+<header>
+<h1>🧠 Smart Study AI</h1>
+<p>Your Personal Learning Assistant 🚀</p>
+</header>
+
+<div class="container">
+
+<section id="home" class="page active">
+<h2>Welcome, Student! 👋</h2>
+<div class="card">
+<h2>📚 Learning Dashboard</h2>
+<p>Learn Smart. Grow Faster.</p>
+<p>🎯 Daily Learning Goal: 3 Topics</p>
+<p>🏆 Keep Learning!</p>
+</div>
+<h3>Explore Features</h3>
+<div class="grid">
+<div class="item" onclick="show('ai')"><span>🤖</span><p>AI Assistant</p></div>
+<div class="item" onclick="show('math')"><span>🧮</span><p>Math Solver</p></div>
+<div class="item" onclick="show('quiz')"><span>🎮</span><p>Quiz Games</p></div>
+<div class="item" onclick="show('notes')"><span>📝</span><p>Notes Maker</p></div>
+<div class="item" onclick="show('subjects')"><span>📚</span><p>Subjects</p></div>
+<div class="item" onclick="show('profile')"><span>👤</span><p>My Profile</p></div>
+</div>
+</section>
+
+<section id="ai" class="page">
+<h2>🤖 AI Study Assistant</h2>
+<div class="card">
+<textarea id="question" placeholder="Ask your study question..."></textarea>
+<button class="full" onclick="ask()">Ask AI ✨</button>
+<div class="result" id="answer">Your answer appears here.</div>
+<p class="small">Offline demo assistant. Real AI requires a secure AI API connection.</p>
+</div>
+</section>
+
+<section id="math" class="page">
+<h2>🧮 Math Solver</h2>
+<div class="card">
+<input id="mathInput" placeholder="Example: (25+15)*2">
+<button class="full" onclick="solve()">Calculate</button>
+<div class="result" id="mathResult"></div>
+</div>
+</section>
+
+<section id="quiz" class="page">
+<h2>🎮 Science Quiz</h2>
+<div class="card">
+<h3 id="quizQuestion"></h3>
+<div id="quizOptions"></div>
+<p id="quizResult"></p>
+<button class="full" onclick="nextQuiz()">Next Question ➜</button>
+</div>
+</section>
+
+<section id="notes" class="page">
+<h2>📝 My Notes</h2>
+<div class="card">
+<input id="noteTitle" placeholder="Note title">
+<textarea id="noteText" placeholder="Write your notes..."></textarea>
+<button class="full" onclick="saveNote()">Save Note</button>
+<div id="noteList"></div>
+</div>
+</section>
+
+<section id="subjects" class="page">
+<h2>📚 Subjects</h2>
+<div class="card">
+<p>🔬 Science</p>
+<p>➗ Mathematics</p>
+<p>🌍 Social Science</p>
+<p>📖 English</p>
+<p>🇮🇳 Languages</p>
+</div>
+</section>
+
+<section id="profile" class="page">
+<h2>👤 Student Profile</h2>
+<div class="card">
+<h1>🎓</h1>
+<input id="studentName" placeholder="Enter your name">
+<button class="full" onclick="saveProfile()">Save Profile</button>
+<h3 id="profileName">Student</h3>
+<p>Welcome to Smart Study AI!</p>
+</div>
+</section>
+
+</div>
+
+<nav>
+<button onclick="show('home')">🏠<br>Home</button>
+<button onclick="show('ai')">🤖<br>AI</button>
+<button onclick="show('math')">🧮<br>Math</button>
+<button onclick="show('quiz')">🎮<br>Quiz</button>
+<button onclick="show('notes')">📝<br>Notes</button>
+</nav>
+
+<script>
+function show(id){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+}
+
+function ask(){
+let q=document.getElementById('question').value.toLowerCase();
+let a="Please enter a question.";
+if(q.includes("photosynthesis"))
+a="Photosynthesis is the process by which green plants prepare their food using sunlight, water and carbon dioxide.";
+else if(q.includes("gravity"))
+a="Gravity is the force that attracts objects towards each other. Earth's gravity pulls objects towards its centre.";
+else if(q.includes("cell"))
+a="The cell is the basic structural and functional unit of life.";
+else if(q.includes("water"))
+a="Water is essential for life. Its chemical formula is H₂O.";
+else if(q.includes("force"))
+a="Force is a push or pull that can change an object's motion or shape.";
+else if(q.trim()!=="")
+a="This demo does not know that answer yet. Try asking about photosynthesis, gravity, cells, water or force.";
+document.getElementById('answer').textContent=a;
+}
+
+function solve(){
+try{
+let expression=document.getElementById('mathInput').value;
+if(!/^[0-9+\-*/().%\s]+$/.test(expression))throw Error();
+let result=Function('"use strict";return ('+expression+')')();
+if(!Number.isFinite(result))throw Error();
+document.getElementById('mathResult').textContent="Answer: "+result;
+}catch(e){
+document.getElementById('mathResult').textContent="Enter a valid maths expression.";
+}
+}
+
+const questions=[
+{q:"Which planet is known as the Red Planet?",o:["Earth","Mars","Venus","Jupiter"],a:"Mars"},
+{q:"What is the chemical formula of water?",o:["CO2","O2","H2O","NaCl"],a:"H2O"},
+{q:"Which organ pumps blood?",o:["Brain","Heart","Lungs","Kidney"],a:"Heart"},
+{q:"Which gas do plants absorb?",o:["Oxygen","Nitrogen","Carbon dioxide","Hydrogen"],a:"Carbon dioxide"}
+];
+let qi=0,score=0;
+function loadQuiz(){
+let q=questions[qi];
+document.getElementById('quizQuestion').textContent=q.q;
+document.getElementById('quizOptions').innerHTML="";
+q.o.forEach(option=>{
+let b=document.createElement('button');
+b.textContent=option;
+b.style.cssText="display:block;width:100%;margin:7px 0";
+b.onclick=()=>{
+if(b.disabled)return;
+document.querySelectorAll('#quizOptions button').forEach(x=>x.disabled=true);
+if(option===q.a){score++;document.getElementById('quizResult').textContent="Correct! 🎉";}
+else document.getElementById('quizResult').textContent="Correct answer: "+q.a;
+};
+document.getElementById('quizOptions').appendChild(b);
+});
+}
+function nextQuiz(){
+qi=(qi+1)%questions.length;
+if(qi===0)document.getElementById('quizResult').textContent="Quiz restarted! Your score: "+score;
+else document.getElementById('quizResult').textContent="";
+loadQuiz();
+}
+
+function saveNote(){
+let title=document.getElementById('noteTitle').value;
+let content=document.getElementById('noteText').value;
+if(!title||!content)return alert("Enter title and notes");
+let notes=JSON.parse(localStorage.getItem('studyNotes')||'[]');
+notes.push({title,content});
+localStorage.setItem('studyNotes',JSON.stringify(notes));
+document.getElementById('noteTitle').value="";
+document.getElementById('noteText').value="";
+displayNotes();
+}
+function displayNotes(){
+let notes=JSON.parse(localStorage.getItem('studyNotes')||'[]');
+document.getElementById('noteList').innerHTML="";
+notes.forEach(n=>{
+let d=document.createElement('div');
+d.className='result';
+let h=document.createElement('h3');
+h.textContent=n.title;
+let p=document.createElement('p');
+p.textContent=n.content;
+d.append(h,p);
+document.getElementById('noteList').append(d);
+});
+}
+function saveProfile(){
+let name=document.getElementById('studentName').value.trim();
+if(!name)return;
+localStorage.setItem('studentName',name);
+document.getElementById('profileName').textContent=name;
+}
+document.getElementById('profileName').textContent=localStorage.getItem('studentName')||'Student';
+displayNotes();
+loadQuiz();
+</script>
+
+</body>
+  </html>https://github.com/selvaranikabilan21-byte/Student-ai-app.githttps://github.com/selvaranikabilan21-byte/Student-ai-app.githttps://github.com/selvaranikabilan21-byte/Student-ai-aphttps://github.com/selvaranikabilan21-byte/Student-ai-app.githttps://github.com/selvaranikabilan21-byte/Student-ai-app.git
