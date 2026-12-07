@@ -33,7 +33,7 @@ app.post("/api/ask", async (req, res) => {
             });
         }
 
-        const result = await client.responses.create({
+        const result = await client.completions.create({
             model: "gpt-5-mini",
             instructions:
                 "You are Smart Study AI, a friendly school tutor. Explain answers clearly in simple language. Help students with Maths, Science, English and all school subjects. Give step-by-step solutions when needed.",
